@@ -464,6 +464,9 @@ function selectDate(date) {
     document.querySelectorAll('.dateItem').forEach(item => {
         item.classList.toggle('selected', item.dataset.date === date);
     });
+    if (currentBookingMovie) {
+        renderTimeSlots(currentBookingMovie.times);
+    }
 }
 
 function renderTimeSlots(times) {
@@ -518,10 +521,8 @@ function renderSeatSelector(seatKey) {
         for (let col = 1; col <= cols; col++) {
             const seatId = `${row}${col}`;
             const isSold = sold.includes(seatId);
-            html += `<div class="seat ${isSold ? 'sold' : ''}"
-                     data-seat="${seatId}"
-                     onclick="${isSold ? '' : `toggleSeat('${seatId}', '${seatKey}')`}">
-                     ${col}</div>`;
+            const clickHandler = isSold ? '' : `toggleSeat('${seatId}')`;
+            html += `<div class="seat ${isSold ? 'sold' : ''}" data-seat="${seatId}" data-seatkey="${seatKey}" ${clickHandler ? `onclick="${clickHandler}"` : ''}>${col}</div>`;
         }
         html += `</div>`;
     });
@@ -530,7 +531,7 @@ function renderSeatSelector(seatKey) {
     container.innerHTML = html;
 }
 
-function toggleSeat(seatId, seatKey) {
+function toggleSeat(seatId) {
     if (!currentUser) {
         showToast('请先登录', 'error');
         return;
