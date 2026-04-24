@@ -1,23 +1,25 @@
 @font-face {
     font-family: 'icomoon';
-    src:  url('fonts/icomoon.eot?9xwgyl');
-    src:  url('fonts/icomoon.eot?9xwgyl#iefix') format('embedded-opentype'),
-      url('fonts/icomoon.ttf?9xwgyl') format('truetype'),
-      url('fonts/icomoon.woff?9xwgyl') format('woff'),
-      url('fonts/icomoon.svg?9xwgyl#icomoon') format('svg');
+    src: url('fonts/icomoon.eot?9xwgyl');
+    src: url('fonts/icomoon.eot?9xwgyl#iefix') format('embedded-opentype'),
+        url('fonts/icomoon.ttf?9xwgyl') format('truetype'),
+        url('fonts/icomoon.woff?9xwgyl') format('woff'),
+        url('fonts/icomoon.svg?9xwgyl#icomoon') format('svg');
     font-weight: normal;
     font-style: normal;
     font-display: block;
-  }
+}
 
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 a {
     text-decoration: none;
     color: #333;
+    transition: color 0.3s;
 }
 
 ul {
@@ -25,392 +27,1143 @@ ul {
 }
 
 body {
-    position: relative;
-    height: 1600px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+    min-height: 100vh;
+    color: #333;
 }
-
-/* 导航栏样式开始 */
-
 
 .nav {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 1000;
     width: 100%;
-    height: 80px;
-    border-bottom: 1px solid #d8d8d8;
-    background-color: #fff;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
 }
 
 .typeArea {
-    width: 1200px;
+    max-width: 1200px;
     height: 100%;
     margin: 0 auto;
+    display: flex;
+    align-items: center;
 }
 
 .nav .typeArea .logo {
-    float: left;
-    height: 60%;
-    margin: 16px 15px;
+    height: 50px;
+    margin-right: 20px;
+    transition: transform 0.3s;
 }
- 
+
+.nav .typeArea .logo:hover {
+    transform: scale(1.05);
+}
+
 .nav .typeArea .loc {
-    float: left;
-    font-size: 16px;
-    line-height: 80px;
-    margin-left: 14px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    margin-right: 25px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+.nav .typeArea .loc:hover {
+    background: #f5f5f5;
 }
 
 .nav .typeArea .loc .location {
-    float: left;
+    color: #666;
 }
 
 .nav .triangle {
-    float: left;
     width: 0;
     height: 0;
-    border-top: 5px solid rgb(102, 102, 102);
+    border-top: 5px solid #999;
     border-right: 5px solid transparent;
     border-left: 5px solid transparent;
     border-bottom: 5px solid transparent;
-    margin: 38px 8px;
-    
+    margin-left: 6px;
+}
+
+.nav ul {
+    display: flex;
+    gap: 5px;
 }
 
 .nav ul li {
-    float: left;
-    font-size: 18px;
+    font-size: 15px;
 }
 
-.nav ul .selected {
-    background-color: #ff2351;
-}
-
-.nav ul .selected a {
-    color: #fff;
-}
-.nav ul .selected a:hover {
-    color: #fff;
-}
 .nav ul li a {
-    display: inline-block;/*转化为行内块，以设置高，从而实现更好的用户体验（鼠标在文字附近即可点击）*/
-    height: 80px;
-    padding:0 16px;
-    line-height: 80px;
+    display: inline-block;
+    height: 70px;
+    padding: 0 18px;
+    line-height: 70px;
+    border-radius: 20px;
+    transition: all 0.3s;
 }
 
 .nav ul li a:hover {
     color: #ff2351;
+    background: rgba(255, 35, 81, 0.08);
 }
+
+.nav ul .selected a {
+    color: #fff;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+}
+
+.nav ul .selected a:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+}
+
 .nav .app {
-    float: left;
     font-family: 'icomoon';
-    font-size: 18px;
-    line-height: 80px;
-    margin-left: 30px;
-    padding: 0 15px;
-    
+    font-size: 14px;
+    margin-left: 20px;
+    padding: 10px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.nav .app:hover {
+    border-color: #ff2351;
+    color: #ff2351;
 }
 
 .nav .app .down {
-    float: left;
+    display: flex;
+    align-items: center;
 }
 
-/* 搜索框样式 */
-
-.nav .searchBox {
+.searchContainer {
     position: relative;
-    float: left;
-    width: 220px;
-    height: 40px;
+    margin-left: 25px;
 }
 
-.nav .searchBox #search {
-    width: 220px;
+.nav .searchContainer .searchBox {
+    position: relative;
+    width: 260px;
+}
+
+.nav .searchContainer .searchBox #search {
+    width: 100%;
     height: 40px;
-    margin: 20px 0;
-    border-radius: 20px;
-    border: 1px solid #d8d8d8;
+    border-radius: 25px;
+    border: 2px solid #e8e8e8;
     outline: none;
-    text-indent: 2em;
+    padding: 0 45px 0 20px;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: #f8f8f8;
 }
 
-.nav .searchBox button {
+.nav .searchContainer .searchBox #search:focus {
+    border-color: #ff2351;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 35, 81, 0.1);
+}
+
+.nav .searchContainer .searchBox button {
     position: absolute;
-    right: -2px;;
-    top: 21px;;
-    height: 40px;
-    width: 40px;
+    right: 3px;
+    top: 3px;
+    height: 34px;
+    width: 34px;
     border: none;
-    border-radius: 20px;
-    background-color: #ff2351;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
     font-family: 'icomoon';
-    font-size: 20px;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.nav .searchContainer .searchBox button:hover {
+    transform: scale(1.1);
+}
+
+.searchResults {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    display: none;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.searchResults.active {
+    display: block;
+}
+
+.searchResults .searchItem {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.searchResults .searchItem:hover {
+    background: #f8f8f8;
+}
+
+.searchResults .searchItem img {
+    width: 40px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+.searchResults .searchItem .movieInfo h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.searchResults .searchItem .movieInfo p {
+    font-size: 12px;
+    color: #999;
+}
+
+.searchResults .noResults {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}
+
+.userArea {
+    margin-left: 20px;
+    position: relative;
+}
+
+.userLoggedOut {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.userLoggedOut a {
+    color: #ff2351;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.userLoggedOut a:hover {
+    background: rgba(255, 35, 81, 0.1);
+}
+
+.userLoggedOut span {
+    color: #ddd;
+}
+
+.userLoggedIn {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+.userLoggedIn:hover {
+    background: #f5f5f5;
+}
+
+.userAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin-right: 8px;
+    object-fit: cover;
+}
+
+.username {
+    font-size: 14px;
+    color: #666;
+}
+
+.userDropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    display: none;
+    min-width: 120px;
+    z-index: 100;
+}
+
+.userLoggedIn:hover .userDropdown {
+    display: block;
+}
+
+.userDropdown a {
+    display: block;
+    padding: 10px 18px;
+    font-size: 14px;
+    color: #666;
+    transition: all 0.2s;
+}
+
+.userDropdown a:hover {
+    background: #f8f8f8;
+    color: #ff2351;
+}
+
+.loginModal,
+.registerModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.loginModal.active,
+.registerModal.active {
+    display: flex;
+}
+
+.modalContent {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    width: 380px;
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modalContent .closeModal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modalContent .closeModal:hover {
+    color: #333;
+}
+
+.modalContent h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modalContent form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modalContent form input {
+    height: 48px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 0 18px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.modalContent form input:focus {
+    border-color: #ff2351;
+    box-shadow: 0 0 0 3px rgba(255, 35, 81, 0.1);
+}
+
+.modalContent form button {
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 10px;
+}
+
+.modalContent form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 35, 81, 0.3);
+}
+
+.bookingModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.bookingModal.active {
+    display: flex;
+}
+
+.bookingContent {
+    width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.bookingHeader {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.bookingHeader img {
+    width: 100px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.bookingInfo h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    background: none;
+    -webkit-text-fill-color: #333;
+}
+
+.bookingInfo p {
+    color: #666;
+    font-size: 14px;
+}
+
+.bookingSection {
+    margin-bottom: 25px;
+}
+
+.bookingSection h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.dateSelector {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dateItem {
+    padding: 10px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    min-width: 80px;
+}
+
+.dateItem:hover,
+.dateItem.selected {
+    border-color: #ff2351;
+    background: rgba(255, 35, 81, 0.05);
+}
+
+.dateItem.selected {
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
     color: #fff;
 }
-/* 搜索框样式end*/
-.nav .user {
-    float: left;
-    margin: 0 20px;
-}
-.nav .user img {
-    float: left;
-    height: 40px;
-    width: 40px;
-    margin:20px 0;
+
+.dateItem .day {
+    font-size: 14px;
+    font-weight: 600;
 }
 
-/* 网页主体样式开始 */
-.webmain {
-    width: 1200px;
-    margin: 0 auto;
-    color: #ff2351;
+.dateItem .weekday {
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
 }
 
-
-/* 同时设置左右栏标题效果 */
-.webmain .leftside .hot h2,
-.rightside h2 {
-    display: inline;
-    font-size: 26px;
-    font-weight: 400;
-    
+.dateItem.selected .weekday {
+    color: rgba(255, 255, 255, 0.8);
 }
 
-/* 左侧栏样式开始 */
-.webmain .leftside {
-    float: left;
-    width: 740px;
-}
-/* 左侧栏样式结束 */
-
-/* 右侧栏样式开始 */
-.webmain .rightside {
-    float: right;
-    width: 360px;
-}
-/* 右侧栏样式结束 */
-
-/* 热映板块样式开始 */
-.webmain {
-    margin-top: 60px;
+.timeSlots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.webmain .leftside .hot .subtitle {
-    position: relative;
-    width: 740px;
-    height: 35px;
+.timeSlot {
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
 }
 
-.webmain .leftside .hot .subtitle a {
-    position: absolute;
-    right: 0;
-    line-height: 35px;
-    color: #ff2351;
+.timeSlot:hover,
+.timeSlot.selected {
+    border-color: #ff2351;
+    background: rgba(255, 35, 81, 0.05);
 }
 
-.webmain .leftside .hot .movies a {
-    float: left;
-    margin-top: 30px;
-    margin-left: 29px;
-    width: 160px;
-    border: 1px solid #d8d8d8;
+.timeSlot.selected {
+    border-color: #ff2351;
+    background: #ff2351;
+    color: #fff;
 }
 
-.webmain .leftside .hot .movies {
-    margin-top: -10px;
-}
-
-
-.webmain .leftside .hot .movies .first {
-    margin-left: 2px;
-}
-
-.webmain .leftside .hot .movies a div {
-    height: 39px;
+.timeSlot .time {
     font-size: 16px;
+    font-weight: 600;
+}
+
+.timeSlot .hall {
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
+}
+
+.timeSlot.selected .hall {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.seatSelector {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.screen {
+    width: 80%;
+    height: 8px;
+    background: linear-gradient(90deg, #ccc, #eee);
+    margin: 0 auto 30px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    line-height: 8px;
+}
+
+.seatGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.seatRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rowLabel {
+    width: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+}
+
+.seat {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #fff;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 10px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seat:hover {
+    border-color: #ff2351;
+    background: rgba(255, 35, 81, 0.1);
+}
+
+.seat.selected {
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+    border-color: #ff2351;
+    color: #fff;
+}
+
+.seat.sold {
+    background: #e0e0e0;
+    border-color: #ccc;
+    cursor: not-allowed;
+}
+
+.seat.sold:hover {
+    background: #e0e0e0;
+    border-color: #ccc;
+}
+
+.bookingFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+}
+
+.bookingSummary {
+    font-size: 14px;
+    color: #666;
+}
+
+.bookingTotal {
+    font-size: 18px;
     color: #ff2351;
-    line-height: 39px;
-    margin-left: 64px;
-}
-/* 热映板块样式结束 */
-
-/* 今日票房样式开始 */
-.webmain .rightside .todayMoney .top1 {
-    width: 358px;
-    height: 80px;
-    margin-top: 20px;
-    border: 1px solid #d8d8d8;
+    font-weight: 600;
 }
 
-.webmain .rightside .todayMoney .top1 a {
-    display: block;
-    height: 80px;
-    width: 358px;
-}
-.webmain .rightside .todayMoney .top1 a:hover {
-    background-color: #f7f7f7;
+.confirmBooking {
+    padding: 14px 35px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
 }
 
-.webmain .rightside .todayMoney .top1 .firstImg {
-    float: left;
+.confirmBooking:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 35, 81, 0.3);
+}
+
+.webmain {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.banner {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 60px 40px;
+    margin: 30px 0;
+    text-align: center;
     position: relative;
+    overflow: hidden;
 }
 
-.webmain .rightside .todayMoney .top1 .firstImg .top {
+.banner::before {
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
-.webmain .rightside .todayMoney .top1 .firstInfo {
-    float: left;
+.bannerContent {
+    position: relative;
+    z-index: 1;
+}
+
+.banner h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 15px;
+    letter-spacing: 8px;
+}
+
+.banner p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 4px;
+}
+
+.mainContent {
+    display: flex;
+    gap: 30px;
+}
+
+.leftside {
+    flex: 1;
+}
+
+.subtitle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.subtitle h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+}
+
+.movieCount {
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
     margin-left: 12px;
 }
 
-.webmain .rightside .todayMoney .top1 .firstInfo h3 {
-    color: #333;
-    font-weight: 400;
-    margin-top: 14px;
-}
-
-.webmain .rightside .todayMoney .top1 .firstInfo p {
-    margin-top: 12px;
+.subtitle .viewAll {
+    margin-left: auto;
+    color: #ff2351;
     font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.3s;
 }
 
-.webmain .rightside .todayMoney ul {
-    margin-top: 10px;
-    margin-bottom: 28px;
-    height: 220px;
+.subtitle .viewAll:hover {
+    transform: translateX(5px);
 }
 
-.webmain .rightside .todayMoney ul li a {
-    float: left;
-    width: 360px;
-    height: 55px;
-    line-height: 55px;
+.movies {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
-.webmain .rightside .todayMoney ul li a:hover {
-    background-color: #f7f7f7;
+.movieCard {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+    cursor: pointer;
 }
 
-.webmain .rightside .todayMoney ul li  .num,
-ul li h3,
-.money {
-    float: left;
+.movieCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
 }
 
-.webmain .rightside .todayMoney ul li .num {
-    width: 25px;
-    font-style: italic;
-    font-size: 18px;
-    color: #999999;
+.movieCard img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
 }
 
-.webmain .rightside .todayMoney ul li .top3 {
-    color: #ff2351;
+.movieCard .movieInfo {
+    padding: 15px;
 }
 
-.webmain .rightside .todayMoney ul li h3 {
-    width: 255px;
-    font-weight: 400;
+.movieCard .movieTitle {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.movieCard .movieRating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.movieCard .rating {
+    color: #ffb700;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.movieCard .ratingCount {
+    font-size: 12px;
+    color: #999;
+}
+
+.movieCard .moviePrice {
     font-size: 16px;
-}
-
-.webmain .rightside .todayMoney ul li .money {
     color: #ff2351;
-    width: 80px;
-    text-align: right;
+    font-weight: 600;
 }
 
-.webmain .rightside .todayMoney .todayBigP {
-    width: 358px;
-    height: 100px;
-    border: 1px solid #d8d8d8;
-    margin-bottom: 40px;
+.movieCard .moviePrice span {
+    font-size: 12px;
 }
 
-.webmain .rightside .todayMoney .todayBigP .text {
-    float: left;
-    width: 40px;
-    height: 100px;
-    background-color: #ff2351;
+.movieCard .buyBtn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
     color: #fff;
-    writing-mode: vertical-lr;
-    text-align: center;
-    line-height: 40px;
-    letter-spacing: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 12px;
 }
 
-.webmain .rightside .todayMoney .todayBigP .info {
-    float: left;
-    width: 318px;
-    height: 100px;
-    background-color: #fdfdfd;
+.movieCard .buyBtn:hover {
+    box-shadow: 0 5px 20px rgba(255, 35, 81, 0.4);
 }
 
-.webmain .rightside .todayMoney .todayBigP .info .detail {
+.comingSoon {
+    margin-top: 50px;
+}
+
+.rightside {
+    width: 340px;
+    flex-shrink: 0;
+}
+
+.todayMoney {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.todayMoney h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.todayMoney .top1 {
+    margin-bottom: 15px;
+}
+
+.todayMoney .top1 a {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: linear-gradient(135deg, #fff9f9 0%, #fff 100%);
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.todayMoney .top1 a:hover {
+    background: linear-gradient(135deg, #fff0f3 0%, #fff 100%);
+    transform: translateX(5px);
+}
+
+.todayMoney .top1 .firstImg {
     position: relative;
-    height: 50px;
+    margin-right: 15px;
 }
 
-.webmain .rightside .todayMoney .todayBigP .info .detail em {
+.todayMoney .top1 .firstImg .top {
     position: absolute;
-    left: 15px;
-    bottom: 0;
+    top: -8px;
+    left: -8px;
+    width: 28px;
+    height: 28px;
+    z-index: 1;
+}
+
+.todayMoney .top1 .firstImg img:last-child {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.todayMoney .top1 .firstInfo h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.todayMoney .top1 .firstInfo p {
+    font-size: 14px;
+    color: #ff2351;
+    font-weight: 600;
+}
+
+.todayMoney ul {
+    margin-top: 10px;
+}
+
+.todayMoney ul li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.todayMoney ul li a:hover {
+    background: #f8f8f8;
+}
+
+.todayMoney ul li .num {
+    width: 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ccc;
+    font-style: italic;
+}
+
+.todayMoney ul li .top3 {
+    color: #ff2351;
+}
+
+.todayMoney ul li h3 {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+}
+
+.todayMoney ul li .money,
+.todayMoney ul li .score {
+    font-size: 14px;
+    color: #ff2351;
+    font-weight: 500;
+}
+
+.todayMoney .todayBigP {
+    display: flex;
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff2351 0%, #ff6b81 100%);
+}
+
+.todayMoney .todayBigP .text {
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.1);
+    color: #fff;
+    font-size: 14px;
+    writing-mode: vertical-lr;
+    letter-spacing: 3px;
+}
+
+.todayMoney .todayBigP .info {
+    flex: 1;
+    padding: 15px;
+}
+
+.todayMoney .todayBigP .info .detail {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.todayMoney .todayBigP .info .detail em {
     font-style: normal;
     font-size: 32px;
+    font-weight: 700;
+    color: #fff;
 }
 
-.webmain .rightside .todayMoney .todayBigP .info .detail p {
-    position: absolute;
-    left: 78px;
-    bottom: 5px;
-}
-
-.webmain .rightside .todayMoney .todayBigP .info .detail a {
-    position: absolute;
-    right: 15px;
-    top: 20px;
-    color: #ff2351;
-}
-
-.webmain .rightside .todayMoney .todayBigP .info .time {
+.todayMoney .todayBigP .info .detail p {
     font-size: 14px;
-    color: #999999;
-    margin: 10px 15px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-left: 5px;
 }
-/* 今日票房样式结束 */
 
-/* 网页底部样式开始 */
+.todayMoney .todayBigP .info .detail a {
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+}
+
+.todayMoney .todayBigP .info .time {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 8px;
+}
+
+.rankList li a {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.rankList li a:hover {
+    background: #f8f8f8;
+}
+
+.rankList .score {
+    font-size: 14px;
+    color: #ffb700;
+    font-weight: 600;
+}
+
 .foot {
-    position: absolute;
-    bottom: 0;
-    background-color: #000b34;
-    width: 100%;
-    height: 360px;
-    color: #d8d8d8;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0d0d1a 100%);
+    padding: 50px 0;
+    margin-top: 60px;
+    color: #8a8a9a;
     text-align: center;
-    margin: 0 auto;
-    line-height: 25px;
+    line-height: 28px;
 }
 
 .foot .text {
-    margin-top: 55px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
 .foot .redLink h3,
-a {
+.foot .redLink a {
     display: inline-block;
+    vertical-align: middle;
 }
 
 .foot .redLink h3 {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
+    margin-right: 10px;
 }
 
 .foot .redLink a {
     color: #ff2351;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.foot .redLink a:hover {
+    color: #ff6b81;
+}
+
+.foot p {
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.foot img {
+    margin: 20px 10px 0;
+    height: 30px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #333;
+    color: #fff;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3000;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast.success {
+    background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+}
+
+.toast.error {
+    background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+}
+
+@media (max-width: 1024px) {
+    .mainContent {
+        flex-direction: column;
+    }
+
+    .rightside {
+        width: 100%;
+    }
+
+    .movies {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .nav ul {
+        display: none;
+    }
+
+    .movies {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .banner h1 {
+        font-size: 32px;
+    }
 }
